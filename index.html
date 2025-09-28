@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Опасный город</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Навигация -->
+  <header>
+    <nav>
+      <button data-tab="feed">Лента</button>
+      <button data-tab="map">Карта опасности</button>
+      <button data-tab="post">Создать пост</button>
+      <button data-tab="guides">Руководства</button>
+      <button data-tab="settings">Настройки</button>
+    </nav>
+  </header>
+
+  <!-- Основной контент -->
+  <main>
+    <!-- Лента постов -->
+    <section id="feed" class="tab active">
+      <div class="filters">
+        <select id="filter-reliability">
+          <option value="all">Все</option>
+          <option value="verified">Уровень 3</option>
+          <option value="partial">Уровень 2</option>
+          <option value="weak">Уровень 1</option>
+        </select>
+        <select id="filter-region">
+          <option value="all">Все регионы</option>
+          <option value="city1">Город 1</option>
+          <option value="city2">Город 2</option>
+        </select>
+      </div>
+      <div id="posts"></div>
+    </section>
+
+    <!-- Создание поста -->
+    <section id="post" class="tab">
+      <div class="create-post">
+        <h2>Создать новый пост</h2>
+        <div class="post-editor">
+          <textarea id="post-text" placeholder="Что случилось? Опишите ситуацию..." rows="4"></textarea>
+          
+          <div class="media-preview" id="media-preview">
+            <!-- Preview of selected media will appear here -->
+          </div>
+          
+          <div class="post-actions">
+            <div class="media-buttons">
+              <label class="media-btn" for="image-upload">
+                <i class="icon">📷</i> Фото
+                <input type="file" id="image-upload" accept="image/*" hidden>
+              </label>
+              
+              <label class="media-btn">
+                <i class="icon">🎥</i> Видео
+                <input type="file" id="video-upload" accept="video/*" hidden>
+              </label>
+              
+              <button class="media-btn" id="record-audio">
+                <i class="icon">🎤</i> Голос
+              </button>
+            </div>
+            
+            <div class="post-region">
+              <label>Регион:
+                <select id="post-region" required>
+                  <option value="" disabled selected>Выберите регион</option>
+                  <option value="city1">Город 1</option>
+                  <option value="city2">Город 2</option>
+                </select>
+              </label>
+            </div>
+            
+            <button id="publish-post" class="publish-btn">Опубликовать</button>
+          </div>
+        </div>
+        
+        <div class="reputation-notice">
+          <p>Ваш уровень репутации: <span id="reputation-level">Средний</span></p>
+          <p>Пост будет отображаться как: <span id="post-visibility">Частично подтверждено</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Карта опасности -->
+    <section id="map" class="tab">
+      <h2>Карта опасности</h2>
+      <div class="map-container">
+        <img src="images/Политическая_карта_России.png" alt="Карта безопасности" class="map-image">
+        <!-- Интерактивные точки -->
+        <div class="hotspot" style="top: 37%; left: 44%;" data-city="Москва" data-count="9"></div>
+        <div class="hotspot" style="top: 31%; left: 39%;" data-city="Санкт‑Петербург" data-count="6"></div>
+        <div class="hotspot" style="top: 45%; left: 62%;" data-city="Екатеринбург" data-count="4"></div>
+        <div class="hotspot" style="top: 52%; left: 69%;" data-city="Новосибирск" data-count="7"></div>
+      </div>
+    </section>
+
+    <!-- Руководства -->
+    <section id="guides" class="tab">
+      <h2>Руководства</h2>
+      <h3>Категории:</h3>
+
+      <h4>1. Экстренные ситуации:</h4>
+      <ul>
+        <li>Что делать при падении или травме.</li>
+        <li>Как быстро вызвать помощь через браслет.</li>
+        <li>Алгоритмы действий при пожаре, ДТП, нападении.</li>
+      </ul>
+
+      <h4>2. Модели поведения:</h4>
+      <ul>
+        <li>Как реагировать на стрессовые или опасные ситуации.</li>
+        <li>Поведение в людных местах и на улице.</li>
+        <li>Советы по коммуникации с экстренными службами.</li>
+      </ul>
+
+      <h4>3. Использование устройства:</h4>
+      <ul>
+        <li>Настройка браслета и приложения.</li>
+        <li>Объяснение жестов и их функций.</li>
+        <li>Режимы экстренной автоматической отправки поста.</li>
+      </ul>
+
+      <h4>4. Справочная информация:</h4>
+      <ul>
+        <li>Классификация уровней риска на карте опасностей.</li>
+        <li>Пояснение значков и индикаторов браслета.</li>
+        <li>Часто задаваемые вопросы (FAQ).</li>
+      </ul>
+    </section>
+
+    <!-- Настройки профиля -->
+    <section id="settings" class="tab">
+      <h2>Настройки профиля</h2>
+      <form id="profile-form">
+        <label>Имя: <input type="text" id="username" value="Иван"></label><br><br>
+        <label>Возраст: <input type="number" id="age" value="18"></label><br><br>
+        <label>Регион: 
+          <select id="region">
+            <option value="city1">Город 1</option>
+            <option value="city2">Город 2</option>
+          </select>
+        </label><br><br>
+        <button type="submit">Сохранить</button>
+      </form>
+
+      <h3>Ваша репутация: <span id="reputation-score">800</span>
+        <span class="rep-gauge" aria-label="Шкала репутации">
+          <span class="rep-gauge__track">
+            <span id="rep-gauge-fill" class="rep-gauge__fill" style="width: 80%"></span>
+          </span>
+          <span id="rep-gauge-label" class="rep-gauge__label">800 / 1000</span>
+        </span>
+      </h3>
+      <div id="reputation-details">
+        <details class="accordion" id="rep-accordion">
+          <summary>Репутация</summary>
+          <div class="accordion__content">
+            <p>
+              Репутация — это показатель доверия к пользователю, основанный на качестве публикуемого контента, активности на платформе и корректности взаимодействий с другими участниками. Чем выше репутация, тем больше возможностей и влияния на достоверность информации в ленте, и тем выше вес ваших голосов и действий для других пользователей.
+            </p>
+            <details class="accordion nested">
+              <summary>Как повысить репутацию?</summary>
+              <div class="accordion__content">
+                <p>Публикуйте посты с доказательствами<br>
+                Создавайте посты, признанные другими пользователями<br>
+                Голосуйте за достоверность постов<br>
+                Участвуйте в пользовательских опросах<br>
+                Подавайте обоснованные жалобы на недостоверные или нарушающие правила посты</p>
+              </div>
+            </details>
+            <details class="accordion nested">
+              <summary>Как избежать понижения репутации?</summary>
+              <div class="accordion__content">
+                <p>Не жалуйтесь необоснованно на достоверные посты<br>
+                Не нарушайте правила платформы (клевета, ложь, спам)</p>
+              </div>
+            </details>
+            <details class="accordion nested">
+              <summary>Примечание</summary>
+              <div class="accordion__content">
+                <p>Начальный уровень достоверности постов (посты новичков чаще начинаются с уровня 1, надёжных — с уровня 2, верифицированных — с уровня 3)<br>
+                Вес голосов пользователя при подтверждении или опровержении информации<br>
+                Доступ к расширенным функциям платформы, таким как создание опросов, модерация локальных постов, аналитика событий</p>
+              </div>
+            </details>
+          </div>
+        </details>
+      </div>
+
+      <h3>Синхронизация браслета</h3>
+      <div id="bracelet-sync">
+        <button id="sync-btn">Синхронизировать браслет</button>
+        <p id="sync-status">Браслет не синхронизирован</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+  
+  <!-- Modal for post details -->
+  <div id="post-modal" class="modal" aria-hidden="true">
+    <div class="modal__dialog">
+      <button class="modal__close" id="modal-close" aria-label="Закрыть">×</button>
+      <div id="modal-content"><!-- dynamic --></div>
+    </div>
+  </div>
+</body>
+</html>
